@@ -24,3 +24,12 @@ def test_jsonl_to_parquet_roundtrip(tmp_path):
 
     fmt, train, test = find_raw_data(tmp_path)
     assert fmt == "jsonl" and train == src
+
+
+def test_rejects_local_validation_dataset(tmp_path):
+    for name in ("train.parquet", "test.parquet", "test_labels.parquet"):
+        (tmp_path / name).write_bytes(b"")
+    import pytest
+
+    with pytest.raises(RuntimeError, match="LOCAL VALIDATION"):
+        find_raw_data(tmp_path)

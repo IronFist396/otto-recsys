@@ -34,6 +34,12 @@ def find_raw_data(root: Path = KAGGLE_INPUT) -> tuple[str, Path, Path]:
                 f"Found several train.{fmt} files, attach only one data source:\n"
                 + "\n".join(map(str, trains))
             )
+        if any(trains[0].parent.glob("test_labels.*")):
+            raise RuntimeError(
+                f"{trains[0].parent} looks like a pre-split LOCAL VALIDATION dataset (has test_labels). "
+                "Attach the full data instead: 'radek1/otto-full-optimized-memory-footprint' "
+                "or the competition data 'otto-recommender-system'."
+            )
         test = trains[0].with_name(f"test.{fmt}")
         if not test.exists():
             raise FileNotFoundError(f"{test} missing next to {trains[0]}")

@@ -8,7 +8,7 @@ from otto.config import TYPE_NAMES
 TYPES = list(TYPE_NAMES.values())
 
 
-def random_sessions(n_sessions=400, n_items=60, t0=1_000_000, horizon=30 * 86400, seed=0, revisit=0.0):
+def random_sessions(n_sessions=400, n_items=60, t0=1_000_000, horizon=30 * 86400, seed=0, revisit=0.0, max_len=25):
     """Synthetic OTTO-like sessions in the official JSON structure (ts in seconds).
 
     `revisit` = probability an event re-uses an aid already seen in the session.
@@ -19,7 +19,7 @@ def random_sessions(n_sessions=400, n_items=60, t0=1_000_000, horizon=30 * 86400
         start = t0 + rnd.randrange(horizon)
         ts = start
         events = []
-        for _ in range(rnd.randint(1, 25)):
+        for _ in range(rnd.randint(1, max_len)):
             ts += rnd.randrange(0, 4 * 3600)
             aid = rnd.choice(events)["aid"] if events and rnd.random() < revisit else rnd.randrange(n_items)
             events.append({"aid": aid, "ts": ts, "type": rnd.choices(TYPES, [0.8, 0.15, 0.05])[0]})
