@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# data never goes to git
+data/
+dev/
+*.parquet
+*.jsonl
+*.csv
+!experiments/log.csv
