@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "otto"
+version = "0.1.0"
+description = "Hybrid-retrieval two-stage recommender on the OTTO session dataset"
+requires-python = ">=3.10"
+# Pinned polars: the code is tested against this exact version locally and on Kaggle.
+# numpy / pyarrow / psutil are unpinned so pip keeps Kaggle's preinstalled versions.
+dependencies = [
+    "polars==2.2.0",
+    "numpy",
+    "pyarrow",
+    "psutil",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
