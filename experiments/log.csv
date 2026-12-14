@@ -1,0 +1,13 @@
+timestamp,exp_id,stage,description,n_candidates,n_features,r_clicks,r_carts,r_orders,weighted,train_rows,peak_ram_gb,wall_time_min,git_commit,notes
+2026-12-14T04:27:11+00:00,B0,01_baselines,global popularity (visible target week),,,0.01342,0.01392,0.00967,0.01132,,2.79,,778c126,
+2026-12-14T04:27:11+00:00,B1,01_baselines,"session history (type-weighted, recency) + popularity fill",,,0.32601,0.31254,0.59619,0.48408,,2.79,,778c126,
+2026-12-14T04:50:09+00:00,covisit_val_m1_carts_orders,02_covisit,m1_carts_orders (val),,,,,,,,3.04,10.7,7eae231,rows=32927636 aids=1795952 mean_k=18.3 max_k=20 self_pairs=0
+2026-12-14T04:51:31+00:00,covisit_val_m2_buy2buy,02_covisit,m2_buy2buy (val),,,,,,,,4.55,1.4,7eae231,rows=14543762 aids=1051700 mean_k=13.8 max_k=20 self_pairs=0
+2026-12-14T05:01:50+00:00,covisit_val_m3_clicks_time,02_covisit,m3_clicks_time (val),,,,,,,,3.05,10.3,7eae231,rows=32927636 aids=1795952 mean_k=18.3 max_k=20 self_pairs=0
+2026-12-14T05:11:22+00:00,covisit_val_m4_next,02_covisit,m4_next (val),,,,,,,,4.35,9.5,7eae231,rows=26292198 aids=1796754 mean_k=14.6 max_k=20 self_pairs=0
+2026-12-14T05:13:11+00:00,covisit_val_m5_click_buy,02_covisit,m5_click_buy (val),,,,,,,,3.84,1.8,7eae231,rows=11725746 aids=1366146 mean_k=8.6 max_k=20 self_pairs=0
+2026-12-14T05:37:35+00:00,covisit_full_m1_carts_orders,02_covisit,m1_carts_orders (full),,,,,,,,3.77,16.1,7eae231,rows=34396993 aids=1837169 mean_k=18.7 max_k=20 self_pairs=0
+2026-12-14T05:39:45+00:00,covisit_full_m2_buy2buy,02_covisit,m2_buy2buy (full),,,,,,,,6.42,2.2,7eae231,rows=16738114 aids=1168754 mean_k=14.3 max_k=20 self_pairs=0
+2026-12-14T05:55:05+00:00,covisit_full_m3_clicks_time,02_covisit,m3_clicks_time (full),,,,,,,,3.77,15.3,7eae231,rows=34396993 aids=1837169 mean_k=18.7 max_k=20 self_pairs=0
+2026-12-14T06:09:40+00:00,covisit_full_m4_next,02_covisit,m4_next (full),,,,,,,,4.25,14.6,7eae231,rows=28944141 aids=1840365 mean_k=15.7 max_k=20 self_pairs=0
+2026-12-14T06:11:46+00:00,covisit_full_m5_click_buy,02_covisit,m5_click_buy (full),,,,,,,,4.29,2.1,7eae231,rows=13195248 aids=1461171 mean_k=9.0 max_k=20 self_pairs=0

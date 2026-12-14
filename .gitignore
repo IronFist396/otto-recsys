@@ -12,3 +12,4 @@ dev/
 *.jsonl
 *.csv
 !experiments/log.csv
+*.zip

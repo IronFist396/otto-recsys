@@ -24,6 +24,16 @@ def ram_gb() -> float:
     return psutil.Process(os.getpid()).memory_info().rss / 1e9
 
 
+def peak_ram_gb() -> float:
+    """Peak RSS of this process so far (Linux/Kaggle); falls back to current RSS elsewhere."""
+    try:
+        import resource
+
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6  # KB on Linux
+    except ImportError:
+        return ram_gb()
+
+
 def log_mem(tag: str = "") -> float:
     gc.collect()
     r = ram_gb()
@@ -58,7 +68,7 @@ def log_experiment(path: str | Path, row: dict) -> None:
     row = dict(row)
     row.setdefault("timestamp", datetime.now(timezone.utc).isoformat(timespec="seconds"))
     row.setdefault("git_commit", git_commit())
-    row.setdefault("peak_ram_gb", round(ram_gb(), 2))
+    row.setdefault("peak_ram_gb", round(peak_ram_gb(), 2))
     unknown = set(row) - set(LOG_FIELDS)
     if unknown:
         raise ValueError(f"unknown log fields: {unknown}")

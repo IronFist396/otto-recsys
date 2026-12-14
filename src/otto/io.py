@@ -7,6 +7,7 @@ Canonical event frame: session int32, aid int32, ts int32 (SECONDS), type uint8
 from __future__ import annotations
 
 import io
+import os
 import shutil
 from pathlib import Path
 
@@ -20,13 +21,30 @@ EVENT_SCHEMA = {"session": pl.Int32, "aid": pl.Int32, "ts": pl.Int32, "type": pl
 _MS_THRESHOLD = 10**11  # unix seconds are ~1.6e9; milliseconds are ~1.6e12
 
 
+def find_files(root: Path, name: str) -> list[Path]:
+    """Recursive search that follows symlinks (Kaggle mounts inputs as links; Path.rglob
+    does not follow them on Python 3.13+)."""
+    hits = []
+    for dirpath, _, files in os.walk(root, followlinks=True):
+        if name in files:
+            hits.append(Path(dirpath) / name)
+    return sorted(hits)
+
+
+def show_input_tree(root: Path = KAGGLE_INPUT, max_depth: int = 5) -> None:
+    base = str(root).count(os.sep)
+    for dirpath, _, files in os.walk(root, followlinks=True):
+        if dirpath.count(os.sep) - base <= max_depth:
+            print(dirpath, "|", sorted(files)[:8])
+
+
 def find_raw_data(root: Path = KAGGLE_INPUT) -> tuple[str, Path, Path]:
     """Locate exactly one (train, test) pair under `root`: Parquet preferred, else JSONL.
 
     Returns (format, train_path, test_path).
     """
     for fmt in ("parquet", "jsonl"):
-        trains = sorted(root.rglob(f"train.{fmt}"))
+        trains = find_files(root, f"train.{fmt}")
         if not trains:
             continue
         if len(trains) > 1:
