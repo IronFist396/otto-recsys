@@ -1,7 +1,7 @@
 # OTTO Hybrid-Retrieval Recommender: Build Plan
 
 > **Goal:** one version, built once, designed to score as high as practical on free Kaggle hardware.
-> **Status:** design frozen. **Stage 1 done (2026-12-13)**: split and evaluator verified on Kaggle, B0 = 0.0113, B1 = 0.4841. **Stage 2 done (2026-12-14)**: all 10 matrices built on Kaggle CPU in 1.64 h, peak RSS 9 GB. Next: notebook 03 (R0 rules + candidates, the go/no-go check).
+> **Status:** design frozen. **Stage 1 done (2026-12-13)**: split and evaluator verified on Kaggle, B0 = 0.0113, B1 = 0.4841. **Stage 2 done (2026-12-14)**: all 10 matrices built on Kaggle CPU in 1.64 h, peak RSS 9 GB. Stage 3 code written and tested (`notebooks/03_rules_candidates.ipynb`, R0 matches a port of Chris's code exactly); full run pending.
 > **Effort:** ~15 full-time days (3–4 weeks part-time) · **Compute:** Kaggle CPU notebooks + ~12–15 GPU-hours.
 
 ---
