@@ -11,3 +11,7 @@ timestamp,exp_id,stage,description,n_candidates,n_features,r_clicks,r_carts,r_or
 2026-12-14T05:55:05+00:00,covisit_full_m3_clicks_time,02_covisit,m3_clicks_time (full),,,,,,,,3.77,15.3,7eae231,rows=34396993 aids=1837169 mean_k=18.7 max_k=20 self_pairs=0
 2026-12-14T06:09:40+00:00,covisit_full_m4_next,02_covisit,m4_next (full),,,,,,,,4.25,14.6,7eae231,rows=28944141 aids=1840365 mean_k=15.7 max_k=20 self_pairs=0
 2026-12-14T06:11:46+00:00,covisit_full_m5_click_buy,02_covisit,m5_click_buy (full),,,,,,,,4.29,2.1,7eae231,rows=13195248 aids=1461171 mean_k=9.0 max_k=20 self_pairs=0
+2026-12-14T06:42:17+00:00,R0,03_rules,Chris-style handcrafted co-visitation rerank,,,0.52503,0.40821,0.65206,0.5662,,11.59,,f785ec6,
+2026-12-14T06:52:44+00:00,C@20,03_candidates,candidate recall ceiling at N=20,20,,0.52503,0.40821,0.65206,0.5662,,11.59,,f785ec6,
+2026-12-14T06:52:44+00:00,C@50,03_candidates,candidate recall ceiling at N=50,50,,0.58802,0.46301,0.68064,0.60609,,11.59,,f785ec6,
+2026-12-14T06:52:44+00:00,C@100,03_candidates,candidate recall ceiling at N=100,100,,0.60492,0.4879,0.69549,0.62416,,11.59,,f785ec6,

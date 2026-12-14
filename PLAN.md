@@ -1,7 +1,7 @@
 # OTTO Hybrid-Retrieval Recommender: Build Plan
 
 > **Goal:** one version, built once, designed to score as high as practical on free Kaggle hardware.
-> **Status:** design frozen. **Stage 1 done (2026-12-13)**: split and evaluator verified on Kaggle, B0 = 0.0113, B1 = 0.4841. **Stage 2 done (2026-12-14)**: all 10 matrices built on Kaggle CPU in 1.64 h, peak RSS 9 GB. Stage 3 code written and tested (`notebooks/03_rules_candidates.ipynb`, R0 matches a port of Chris's code exactly); full run pending.
+> **Status:** design frozen. **Stage 1 done (2026-12-13)**: split and evaluator verified on Kaggle, B0 = 0.0113, B1 = 0.4841. **Stage 2 done (2026-12-14)**: all 10 matrices built on Kaggle CPU in 1.64 h, peak RSS 9 GB. **Stage 3 done (2026-12-14): GO.** R0 = 0.5662 local (clicks 0.5250 / carts 0.4082 / orders 0.6521). Candidate recall ceiling: @50 0.6061, @100 0.6242 (orders@100 0.6955). Stage 4 code written and tested (`notebooks/04_training_sets.ipynb`, 61 features); full run pending.
 > **Effort:** ~15 full-time days (3–4 weeks part-time) · **Compute:** Kaggle CPU notebooks + ~12–15 GPU-hours.
 
 ---
@@ -110,15 +110,10 @@ M1–M3 follow Chris Deotte's public notebook. M4 and M5 add sequence and intent
 
 ### 3.5 Features (~55, float32, computed only from data visible before the cut)
 - **Session (7):** length, unique aids, number of clicks / carts / orders, duration (seconds), hour of the last event.
-- **Item (14):**
-  - counts by type over the whole window (3), over the last 7 days (3) and over the **visible target week** (3)
-  - cart rate `(carts+1)/(clicks+10)` and order rate `(orders+1)/(carts+10)`
-  - distinct sessions
-  - trend = target-week count / weekly average
-  - count in the last 24 h of the window
+- **Item (14):** per-week average counts by type over the history weeks (3); counts in the visible target week (3) and in the last history week (3); events in the last 24 h; cart rate; order rate; distinct sessions in the target week; trend = target-week events / weekly history average. "History" means `val_train` for validation and `train` for test, and the "target week" is the visible prefixes. Per-week averages keep the scale the same, since validation has 3 history weeks and test has 4.
 - **Session × item, history (9):** in-session flag; clicks / carts / orders on this aid; events since last seen; seconds since last seen; recency-weighted interaction sum (log-spaced weights); type-weighted sum; "carted but not ordered" flag.
-- **Session × item, co-visitation (5 matrices × 4 = 20):** for each matrix, the sum, the max, the weight from the last aid, and a recency-weighted sum over session aids (each source aid weighted by its recency).
-- **Candidate / retrieval (5):** fused-rank position, number of sources that produced it, source bitmask, transformer score, transformer rank.
+- **Session × item, co-visitation (5 matrices × 4 = 20):** for each matrix, the sum and max of the *normalised* weight (w / top weight of the source aid) from all session aids, the weight from the last aid, and a recency-weighted sum. Normalising keeps the scale equal between the validation and full matrices.
+- **Candidate / retrieval (11):** fused-rank position, RRF score, number of sources, source bitmask, and the rank in each source (history, M1–M5 sources, R0). The transformer score and rank are added in stage 7.
 
 Missing values are filled with sentinel values (−1, or a large number for "time since").
 
@@ -169,7 +164,7 @@ RecSys/                          (GitHub repo; Kaggle installs it with pip insta
 | 1 | `01_data_split_baselines` | CPU | Normalise train/test → local split → folds → evaluator cross-check against the official code → B0 popularity, B1 history baselines → 1% dev sample | ≈1.7–1.8M `val_test` sessions; no session in both `val_train` and `val_test`; our evaluator = official to 1e-9; B1 ≫ B0 |
 | 2 | `02_covisit` | GPU (or CPU) | M1–M5, val + full | Unit tests on toy sessions; ≤ 20 neighbours per aid; runtime logged |
 | 3 | `03_rules_candidates` | CPU | R0 rules (Chris-style) → candidates (3 targets) → recall@{20,50,100} | **Go/no-go:** R0 ≈ 0.555–0.57 local. Candidate recall@100 > R0 recall for each target |
-| 4 | `04_features` | CPU | Labels + features for val (both folds); full-test features later in 08 | No NaNs outside sentinel fills; leakage test passes |
+| 4 | `04_training_sets` | CPU | Item features (val + full); labels; sampled training sets with features per target × fold. Full-candidate features are NOT stored (>100 GB); stage 5 computes them in chunks | No NaNs; feature tests (brute force + leakage) pass |
 | 5 | `05_rankers` | CPU | 6 models, OOF evaluation, feature importance | OOF weighted score > R0 by a clear margin (expected ≈ 0.578–0.583) |
 | 6 | `06_transformer` | GPU | SASRec val + full → top-50 candidates + scores | Transformer recall@50 logged |
 | 7 | rerun 03 → 05 with the transformer on | CPU | — | Keep the transformer only if OOF improves by ≥ +0.002 |
