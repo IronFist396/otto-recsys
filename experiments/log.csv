@@ -15,3 +15,9 @@ timestamp,exp_id,stage,description,n_candidates,n_features,r_clicks,r_carts,r_or
 2026-12-14T06:52:44+00:00,C@20,03_candidates,candidate recall ceiling at N=20,20,,0.52503,0.40821,0.65206,0.5662,,11.59,,f785ec6,
 2026-12-14T06:52:44+00:00,C@50,03_candidates,candidate recall ceiling at N=50,50,,0.58802,0.46301,0.68064,0.60609,,11.59,,f785ec6,
 2026-12-14T06:52:44+00:00,C@100,03_candidates,candidate recall ceiling at N=100,100,,0.60492,0.4879,0.69549,0.62416,,11.59,,f785ec6,
+2026-12-14T10:28:59+00:00,train_clicks_fold0,04_training_sets,"sampled ranker training set (clicks, fold 0)",100,61,,,,,919354,11.63,29.1,679bff6,sessions=157667 positives=157667 pos_rate=0.1715
+2026-12-14T10:29:00+00:00,train_clicks_fold1,04_training_sets,"sampled ranker training set (clicks, fold 1)",100,61,,,,,919292,11.63,29.1,679bff6,sessions=157688 positives=157688 pos_rate=0.1715
+2026-12-14T10:34:14+00:00,train_carts_fold0,04_training_sets,"sampled ranker training set (carts, fold 0)",100,61,,,,,2859481,11.63,34.3,679bff6,sessions=110176 positives=139300 pos_rate=0.0487
+2026-12-14T10:34:16+00:00,train_carts_fold1,04_training_sets,"sampled ranker training set (carts, fold 1)",100,61,,,,,2857878,11.63,34.4,679bff6,sessions=110132 positives=139413 pos_rate=0.0488
+2026-12-14T10:38:28+00:00,train_orders_fold0,04_training_sets,"sampled ranker training set (orders, fold 0)",100,61,,,,,2684869,11.63,38.6,679bff6,sessions=65512 positives=108314 pos_rate=0.0403
+2026-12-14T10:38:31+00:00,train_orders_fold1,04_training_sets,"sampled ranker training set (orders, fold 1)",100,61,,,,,2687140,11.63,38.6,679bff6,sessions=65578 positives=108275 pos_rate=0.0403

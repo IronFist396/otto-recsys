@@ -105,7 +105,10 @@ def assign_folds(sessions: pl.Series, n_folds: int = N_FOLDS, seed: int = FOLD_S
     return pl.DataFrame({"session": s, "fold": pl.Series(fold, dtype=pl.UInt8)})
 
 
-def in_sample(col: str, frac: float) -> pl.Expr:
-    """Deterministic, version-stable session sampler (Knuth multiplicative hash)."""
-    h = (pl.col(col).cast(pl.UInt64) * 2654435761) % (2**32)
+def in_sample(col: str, frac: float, salt: int = 0) -> pl.Expr:
+    """Deterministic, version-stable session sampler (multiplicative hash).
+    Different `salt` values give independent samples (salt=0 is the original dev/clicks sampler)."""
+    h = ((pl.col(col).cast(pl.UInt64) + salt * 1_000_003) * 2654435761) % (2**32)
+    if salt:
+        h = (h * 2246822519 + salt) % (2**32)
     return h < int(frac * 2**32)

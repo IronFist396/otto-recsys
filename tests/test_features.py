@@ -107,4 +107,5 @@ def test_labels_and_sampling(world):
         neg_kept = s.filter(pl.col("label") == 0).height
         neg_all = f.join(s.select("session").unique(), on="session").filter(pl.col("label") == 0).height
         if neg_all > 500:
-            assert neg_kept / neg_all == pytest.approx({0: 0.05, 1: 0.25, 2: 0.40}[t], abs=0.05)
+            from otto.config import NEG_SAMPLE
+            assert neg_kept / neg_all == pytest.approx(NEG_SAMPLE[t], abs=0.05)

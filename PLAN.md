@@ -1,7 +1,7 @@
 # OTTO Hybrid-Retrieval Recommender: Build Plan
 
 > **Goal:** one version, built once, designed to score as high as practical on free Kaggle hardware.
-> **Status:** design frozen. **Stage 1 done (2026-12-13)**: split and evaluator verified on Kaggle, B0 = 0.0113, B1 = 0.4841. **Stage 2 done (2026-12-14)**: all 10 matrices built on Kaggle CPU in 1.64 h, peak RSS 9 GB. **Stage 3 done (2026-12-14): GO.** R0 = 0.5662 local (clicks 0.5250 / carts 0.4082 / orders 0.6521). Candidate recall ceiling: @50 0.6061, @100 0.6242 (orders@100 0.6955). Stage 4 code written and tested (`notebooks/04_training_sets.ipynb`, 61 features); full run pending.
+> **Status:** design frozen. **Stage 1 done (2026-12-13)**: split and evaluator verified on Kaggle, B0 = 0.0113, B1 = 0.4841. **Stage 2 done (2026-12-14)**: all 10 matrices built on Kaggle CPU in 1.64 h, peak RSS 9 GB. **Stage 3 done (2026-12-14): GO.** R0 = 0.5662 local (clicks 0.5250 / carts 0.4082 / orders 0.6521). Candidate recall ceiling: @50 0.6061, @100 0.6242 (orders@100 0.6955). **Stage 4 done (2026-12-14)**: 61 features; training sets per fold: clicks 0.92M rows, carts 2.86M, orders 2.69M (38.6 min, peak 8.6 GB). Stage 5 written; while testing it, the negative sampling was changed to all negatives (see 3.6), so **notebook 04 must be rerun** before 05.
 > **Effort:** ~15 full-time days (3–4 weeks part-time) · **Compute:** Kaggle CPU notebooks + ~12–15 GPU-hours.
 
 ---
@@ -122,8 +122,8 @@ Missing values are filled with sentinel values (−1, or a large number for "tim
 - **Parameters** (fixed, no sweeps): `learning_rate 0.05, num_leaves 127, min_data_in_leaf 100, feature_fraction 0.8, bagging_fraction 0.8, bagging_freq 1, lambdarank_truncation_level 20, eval_at 20, num_boost_round 2000, early_stopping 100` (on 10% of the *training* fold's sessions), `seed 42`.
 - **Training rows:**
   - drop sessions with no positive among their candidates
-  - negative sampling: clicks 5%, carts 25%, orders 40%
-  - clicks: also sample 30% of sessions
+  - keep **all** negatives (the full 100-candidate list). The 1st-place rates (5% / 25% / 40%) were built for about 1,200 candidates. With our 100 they left about 5 negatives per clicks session, and the clicks ranker fell below R0 on the dev sample: 0.343 vs 0.411, while all negatives gave 0.418.
+  - clicks: sample 15% of sessions to bound size (≈8M rows per fold; carts ≈11M, orders ≈6.5M)
 - Rows sorted by session; `group` = rows per session.
 - **Test predictions:** average the two fold models' scores, then take the top 20.
 

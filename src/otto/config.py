@@ -24,5 +24,8 @@ TYPE_WEIGHTS = {CLICKS: 1.0, CARTS: 6.0, ORDERS: 3.0}
 COVISIT_LAST_N_EVENTS = 30
 COVISIT_TOP_K = 20
 N_CANDIDATES = 100
-NEG_SAMPLE = {CLICKS: 0.05, CARTS: 0.25, ORDERS: 0.40}
-CLICKS_SESSION_SAMPLE = 0.30
+# Ranker training rows: sessions with >= 1 positive, ALL negatives among their 100 candidates.
+# (5%/25%/40% suits 1st place's ~1200 candidates; with 100 it left ~5 negatives per clicks session
+#  and the clicks ranker fell below R0 on the dev sample: 0.343 vs 0.411; all negatives: 0.418.)
+NEG_SAMPLE = {CLICKS: 1.0, CARTS: 1.0, ORDERS: 1.0}
+CLICKS_SESSION_SAMPLE = 0.15
